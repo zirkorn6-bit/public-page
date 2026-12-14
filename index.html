@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko" data-theme="light" class="no-js">
+<head>
+<script>document.documentElement.classList.remove("no-js");document.documentElement.classList.add("js");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU 인프라 홈랩 · 개인 연구</title>
+<meta name="description" content="GPU 인프라 홈랩 연구 환경과 개인 프로젝트를 정리한 포트폴리오입니다.">
+<meta property="og:title" content="GPU 인프라 홈랩 · 개인 연구">
+<meta property="og:description" content="GPU·고속망 인프라를 직접 구축하고 성능을 측정하는 인프라 엔지니어.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">Homelab</span>
+  <nav>
+    <a class="navlink" href="#about">소개</a>
+    <a class="navlink" href="#lab">개인 연구</a>
+    <a class="navlink" href="#side">개인 프로젝트</a>
+    <a class="navlink" href="#skills">기술</a>
+    <button class="theme-toggle" id="themeToggle" aria-label="다크모드 전환" title="다크모드 전환">◐</button>
+  </nav>
+</div>
+
+<main>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="eyebrow">PERSONAL GPU LAB</div>
+    <h1>GPU · AI 인프라 홈랩 연구</h1>
+    <p class="tagline">GPU 서버 2대와 DGX Spark로 구성한 홈랩에서 신기술을 직접 구축·측정하고, 그 결과를 업무에 적용합니다.</p>
+    <div class="cta">
+      <a class="btn primary" href="#lab">연구 보기</a>
+      <a class="btn" href="#" onclick="window.print();return false;">인쇄</a>
+    </div>
+    <div class="quick">
+      <div><b>GPU 2대</b>A5000 ×2 · Radeon VII</div>
+      <div><b>DGX Spark</b>GB10 · 100G 직결</div>
+      <div><b>56G / 100G</b>InfiniBand · RoCE 고속망</div>
+      <div><b>1.56×</b>2노드 TP 단일 요청 가속</div>
+    </div>
+  </header>
+
+  <!-- About -->
+  <section id="about" class="reveal">
+    <h2><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>소개</h2>
+    <p>GPU·고속망 인프라를 직접 구축하고 성능을 측정하는 인프라 엔지니어입니다. 신기술은 홈랩 환경에서 먼저 검증한 뒤 업무에 반영합니다.</p>
+    <p>측정은 조건을 통제한 상태에서 수행하며, 실패한 측정치는 결과에 포함하지 않습니다.</p>
+  </section>
+
+  <!-- Lab -->
+  <section id="lab" class="reveal">
+    <h2><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg>개인 연구</h2>
+
+    <h3>GPU 인프라 홈랩 연구 환경</h3>
+    <p>업무에서 다룰 GPU·고속망 기술을 사전 검증하는 홈랩입니다. 전체 구성을 IaC(OpenTofu·Ansible)와 런북으로 관리합니다.</p>
+    <figure><img src="assets/lab.svg" alt="개인 GPU 연구 환경 구성도"><figcaption>연구 환경 구성도 (IP·세부 보안 구성 제외)</figcaption></figure>
+    <table>
+      <tr><th style="width:18%">구분</th><th>구성</th></tr>
+      <tr><td>가상화</td><td>Proxmox VE 호스트 2대, GPU 패스스루</td></tr>
+      <tr><td>GPU</td><td>RTX A5000 x2 (NVLink), Radeon VII, DGX Spark</td></tr>
+      <tr><td>고속망</td><td>ConnectX-5/7, 100G 이더넷 직결, InfiniBand FDR 56G</td></tr>
+      <tr><td>저장</td><td>NAS (VM 백업, NFS, 로그 수집)</td></tr>
+      <tr><td>운영</td><td>OpenTofu, Ansible, 런북</td></tr>
+    </table>
+
+    <details class="proj" open>
+      <summary>
+        <span><span class="ptitle">2노드 분산 추론 측정</span><br><span class="psub">텐서 병렬 · 데이터 병렬 처리량 비교</span></span>
+        <span class="chev">▸</span>
+      </summary>
+      <div class="body">
+        <p>GPU 노드 2대를 고속망으로 연결하고, 텐서 병렬(TP)과 데이터 병렬(DP) 방식의 추론 처리량을 1대 대비 측정했습니다.</p>
+        <figure><img src="assets/dgx-scaling.svg" alt="동시 요청 수에 따른 TP와 DP의 1대 대비 처리량 배율"><figcaption>1대 대비 처리량 배율 (8B 모델)</figcaption></figure>
+        <table>
+          <tr><th class="c">동시 요청</th><th class="c">1대</th><th class="c">2대 TP</th><th class="c">2대 DP</th></tr>
+          <tr><td class="c">1</td><td class="n">42.2</td><td class="n">65.6</td><td class="n">42.2</td></tr>
+          <tr><td class="c">20</td><td class="n">751.2</td><td class="n">1,030.5</td><td class="n">832.2</td></tr>
+          <tr><td class="c">100</td><td class="n">1,782.2</td><td class="n">2,314.7</td><td class="n">2,999.2</td></tr>
+          <tr><td class="c">300</td><td class="n">2,432.3</td><td class="n">3,201.7</td><td class="n">4,125.8</td></tr>
+        </table>
+        <p class="note">총 처리량, 단위 tokens/s</p>
+        <ul>
+          <li>저동시 구간은 TP, 동시 100 이상 구간은 DP가 우위.</li>
+          <li>큰 모델(AWQ)에서 TP 1.87배, 병렬 효율 94%.</li>
+          <li>TP는 CUDA graph 환경에서 중단이 발생해 eager 모드로 측정.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="proj">
+      <summary>
+        <span><span class="ptitle">측정 기록과 조치</span><br><span class="psub">측정 결과에 따라 운영 방식을 변경한 사례</span></span>
+        <span class="chev">▸</span>
+      </summary>
+      <div class="body">
+        <table>
+          <tr><th>실험</th><th>측정 결과</th><th>조치</th></tr>
+          <tr><td>LLM 동시 처리</td><td>동시 요청 1→4에서 사용자 체감 속도는 유지되나 첫 토큰 지연(TTFT) 23배 증가. 직렬 큐잉 확인.</td><td>연속 배칭을 지원하는 vLLM으로 서빙 전환</td></tr>
+          <tr><td>64K 긴 컨텍스트</td><td>프리필 처리량이 동시 요청 수와 무관하게 1,700~2,100 tok/s로 일정</td><td>용량 산정 기준을 동시 사용자 수에서 프리필 처리량으로 변경</td></tr>
+          <tr><td>Radeon VII 패스스루</td><td>VM 재시작 시 5회 중 4회 GPU 무응답, 호스트 재부팅으로만 복구</td><td>완화 설정 4종 적용, 재부팅 절차 런북화</td></tr>
+          <tr><td>측정 도구 검증</td><td>기존 기록값 약 31 tok/s를 동일 조건에서 재현</td><td>이후 측정을 동일 도구로 대상 호스트 내부에서 수행</td></tr>
+        </table>
+        <p class="note">측정 조건(컨텍스트 길이 등)을 통제한 뒤 비교하며, 실패한 측정치는 결과에 포함하지 않았습니다.</p>
+      </div>
+    </details>
+
+    <details class="proj">
+      <summary>
+        <span><span class="ptitle">멀티 AI 작업 환경 구성</span><br><span class="psub">작업 분배 · 명령 차단 · 맥락 유지</span></span>
+        <span class="chev">▸</span>
+      </summary>
+      <div class="body">
+        <p>Claude·Codex·Gemini·로컬 LLM을 함께 운용하는 작업 환경을 직접 구성했습니다. 작업 분배 규칙, 위험 명령 차단, 세션 간 맥락 유지 장치를 포함합니다.</p>
+        <ul>
+          <li>자격증명 반출·이력 삭제 push·광역 git 변경을 훅으로 차단</li>
+          <li>결정 기록·세션 원장·기억 색인으로 세션 간 맥락 유지, 시작·종료 절차 자동화</li>
+        </ul>
+        <p>AI 간 교차검증을 반복해도 회귀 결함을 놓치는 한계를 확인한 뒤, 검증을 회귀 테스트 등 실증 검사로 전환했습니다.</p>
+      </div>
+    </details>
+
+    <details class="proj">
+      <summary>
+        <span><span class="ptitle">CASPER — 멀티 AI 캐스케이드 처리 구조</span><br><span class="psub">오케스트레이터 · 2개 디스패치 축 · 로컬 실행/수리</span></span>
+        <span class="chev">▸</span>
+      </summary>
+      <div class="body">
+        <p>작업을 여러 AI에 폭포식(cascade)으로 분배하는 처리 구조를 설계했습니다. 오케스트레이터(Claude)가 작업을 분해하고, 두 개의 디스패치 축(Codex·Gemini)이 각자 로컬 실행 모델에 하달하며, 각 축은 검토·수리 루프를 최대 3회 돌린 뒤 결과를 오케스트레이터로 돌려 최종 반영합니다.</p>
+        <figure><img src="assets/casper.svg" alt="CASPER 멀티 AI 캐스케이드 처리 구조도"><figcaption>CASPER 처리 구조 (오케스트레이터 + 2축 병렬)</figcaption></figure>
+        <ul>
+          <li>실행 모델은 전부 홈랩 로컬 모델 — Qwen 27B Dense(INT4, A5000 ×2 NVLink 텐서병렬), Qwen 180B MoE(NVFP4, DGX Spark에 분리 적재·직접 튜닝).</li>
+          <li>두 축을 상시 병렬로 돌려 개발 속도를 높이고, 프론티어 AI API 사용량을 절감합니다.</li>
+          <li>ZIRCOM-OS의 협업 워크플로 화면에서 각 축의 분해·처리·수리·검수 단계를 구성하고 실행 상한을 지정합니다.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="proj">
+      <summary>
+        <span><span class="ptitle">로컬 LLM 에이전트 · 파인튜닝</span><br><span class="psub">반출 제한 자료 처리</span></span>
+        <span class="chev">▸</span>
+      </summary>
+      <div class="body">
+        <p>외부로 반출할 수 없는 자료를 처리하기 위해 로컬 27B 모델 전용 에이전트를 개발했습니다. 소형 모델의 반복 호출·근거 없는 응답을 감지·교정하는 장치와 시나리오 평가셋을 갖췄습니다.</p>
+        <p>문서 검색은 RAG와 키워드 색인(SQLite FTS5)을 운영 비용·정확도로 비교해 키워드 색인으로 전환했습니다. 검색 결과 0건은 '없음'이 아니라 '해당 표기로 미검출'로 구분해 표시합니다.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- Side -->
+  <section id="side" class="reveal">
+    <h2><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></svg>개인 프로젝트</h2>
+    <div class="card">
+      <h3 style="margin-top:0">주식 자동매매 시스템</h3>
+      <p class="meta">2026.08 ~ 현재 · 설계·개발·운영 · 증권사 REST, WebSocket API</p>
+      <p>모바일 앱은 백그라운드에서 중단될 수 있어, 매매 엔진을 서버에 상주시키고 클라이언트는 상태 조회·원격 제어만 담당하도록 분리했습니다. 앱키·계좌·토큰은 코드·문서·로그에 저장하지 않으며, 배포는 CI 시크릿 검사를 통과해야 진행됩니다.</p>
+      <figure><img src="assets/autotrade.svg" alt="주식 자동매매 시스템 구조도"><figcaption>시스템 구조 (증권사·거래소 명칭 비공개)</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="reveal">
+    <h2><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg>보유 기술</h2>
+    <div class="card">
+      <h4>가상화 · 클라우드</h4>
+      <div class="tags"><span>Proxmox VE</span><span>XenServer</span><span>VMware VxRail</span><span>Docker</span><span>Kubernetes</span></div>
+      <h4>GPU · AI 인프라</h4>
+      <div class="tags"><span>GPU 패스스루</span><span>vGPU</span><span>Run:ai</span><span>Slurm</span><span>vLLM</span><span>CUDA</span><span>DGX Spark</span><span>NCCL</span></div>
+      <h4>네트워크</h4>
+      <div class="tags"><span>VLAN 설계</span><span>InfiniBand</span><span>RoCE</span><span>100G 이더넷</span><span>WireGuard</span></div>
+      <h4>스토리지 · 백업</h4>
+      <div class="tags"><span>NAS</span><span>NFS</span><span>RAID</span><span>오브젝트 스토리지</span><span>Bacula</span></div>
+      <h4>관제 · 모니터링</h4>
+      <div class="tags"><span>Zabbix</span><span>Prometheus</span><span>Grafana</span><span>Thanos</span><span>Alertmanager</span></div>
+      <h4>자동화 · 개발</h4>
+      <div class="tags"><span>OpenTofu</span><span>Ansible</span><span>Shell</span><span>Python</span><span>JavaScript</span></div>
+    </div>
+  </section>
+
+  <footer>
+    2026. 12.
+  </footer>
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var saved = localStorage.getItem("theme");
+  if (saved) root.setAttribute("data-theme", saved);
+  else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) root.setAttribute("data-theme", "dark");
+  var btn = document.getElementById("themeToggle");
+  btn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>

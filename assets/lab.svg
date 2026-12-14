@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" role="img" aria-label="개인 GPU 연구 환경 구성도" font-family="Pretendard, Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif"><style>
+.bg{fill:#ffffff}.box{fill:#ffffff;stroke:#cfd6de}.boxAcc{fill:#eef3f8;stroke:#2f6ea8}
+.panel{fill:#f5f7fa;stroke:#cfd6de}.grid{stroke:#e6e6e6}
+.tTitle{fill:#1f3a5f}.tSub{fill:#6b7280}.tInk{fill:#2b2b2b}.tWarn{fill:#b86b2e}
+.ln{stroke:#6b7280}.lnAcc{stroke:#2f6ea8}.lnWarn{stroke:#b86b2e}.ar{fill:#6b7280}
+.sTP{stroke:#2f6ea8}.sDP{stroke:#b86b2e}.dTP{fill:#2f6ea8}.dDP{fill:#b86b2e}
+@media (prefers-color-scheme: dark){
+.bg{fill:#0d1117}.box{fill:#161b22;stroke:#2a313c}.boxAcc{fill:#1c2330;stroke:#6cb0ef}
+.panel{fill:#161b22;stroke:#2a313c}.grid{stroke:#2a313c}
+.tTitle{fill:#cdd9e5}.tSub{fill:#9198a1}.tInk{fill:#e6edf3}.tWarn{fill:#d6935a}
+.ln{stroke:#9198a1}.lnAcc{stroke:#6cb0ef}.lnWarn{stroke:#d6935a}.ar{fill:#9198a1}
+.sTP{stroke:#6cb0ef}.sDP{stroke:#d6935a}.dTP{fill:#6cb0ef}.dDP{fill:#d6935a}}
+</style><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" class="ar"/></marker></defs><rect width="100%" height="100%" class="bg"/>
+<rect x="300" y="10" width="160" height="36" rx="9" class="panel" stroke-width="1.3"/><text x="380.0" y="32.4" text-anchor="middle" font-size="13" class="tTitle" font-weight="700">인터넷</text>
+<line x1="380" y1="46" x2="380" y2="66" class="ln" stroke-width="1.4"/>
+<rect x="250" y="66" width="260" height="40" rx="9" class="box" stroke-width="1.3"/><text x="380.0" y="90.4" text-anchor="middle" font-size="13" class="tTitle" font-weight="700">방화벽, 망 분리</text>
+<line x1="380" y1="106" x2="380" y2="126" class="ln" stroke-width="1.4"/>
+<rect x="30" y="126" width="700" height="34" rx="9" class="panel" stroke-width="1.3"/><text x="380.0" y="147.4" text-anchor="middle" font-size="13" class="tTitle" font-weight="700">스위치</text>
+<line x1="140" y1="160" x2="140" y2="186" class="ln" stroke-width="1.4"/>
+<rect x="30" y="186" width="220" height="100" rx="9" class="box" stroke-width="1.3"/><text x="140.0" y="213.4" text-anchor="middle" font-size="13" class="tTitle" font-weight="700">WS1  Proxmox VE</text><text x="140.0" y="230.7" text-anchor="middle" font-size="11" class="tSub" font-weight="400">RTX A5000 x2 (NVLink)</text><text x="140.0" y="248.7" text-anchor="middle" font-size="11" class="tSub" font-weight="400">vLLM 로컬 LLM 서빙</text><text x="140.0" y="266.7" text-anchor="middle" font-size="11" class="tSub" font-weight="400">작업 단말, IaC 제어</text>
+<line x1="380" y1="160" x2="380" y2="186" class="ln" stroke-width="1.4"/>
+<rect x="270" y="186" width="220" height="100" rx="9" class="box" stroke-width="1.3"/><text x="380.0" y="222.4" text-anchor="middle" font-size="13" class="tTitle" font-weight="700">WS2  Proxmox VE</text><text x="380.0" y="239.7" text-anchor="middle" font-size="11" class="tSub" font-weight="400">Radeon VII 패스스루</text><text x="380.0" y="257.7" text-anchor="middle" font-size="11" class="tSub" font-weight="400">실험용 VM</text>
+<line x1="620" y1="160" x2="620" y2="186" class="ln" stroke-width="1.4"/>
+<rect x="510" y="186" width="220" height="100" rx="9" class="box" stroke-width="1.3"/><text x="620.0" y="222.4" text-anchor="middle" font-size="13" class="tTitle" font-weight="700">NAS</text><text x="620.0" y="239.7" text-anchor="middle" font-size="11" class="tSub" font-weight="400">VM 백업, NFS</text><text x="620.0" y="257.7" text-anchor="middle" font-size="11" class="tSub" font-weight="400">로그 수집</text>
+<line x1="100" y1="286" x2="100" y2="340" class="lnAcc" stroke-width="3"/>
+<rect x="30" y="340" width="180" height="80" rx="9" class="box" stroke-width="1.3"/><text x="120.0" y="366.4" text-anchor="middle" font-size="13" class="tTitle" font-weight="700">DGX Spark</text><text x="120.0" y="383.7" text-anchor="middle" font-size="11" class="tSub" font-weight="400">GB10</text><text x="120.0" y="401.7" text-anchor="middle" font-size="11" class="tSub" font-weight="400">LLM 서빙, 파인튜닝</text>
+<text x="108" y="318" font-size="11.5" class="tInk">100G 직결</text>
+<line x1="220" y1="286" x2="220" y2="380" class="lnWarn" stroke-width="3"/>
+<line x1="220" y1="380" x2="270" y2="380" class="lnWarn" stroke-width="3"/>
+<line x1="380" y1="286" x2="380" y2="340" class="lnWarn" stroke-width="3"/>
+<rect x="270" y="340" width="220" height="80" rx="9" class="box" stroke-width="1.3"/><text x="380.0" y="366.4" text-anchor="middle" font-size="13" class="tTitle" font-weight="700">InfiniBand 스위치</text><text x="380.0" y="383.7" text-anchor="middle" font-size="11" class="tSub" font-weight="400">FDR 56G</text><text x="380.0" y="401.7" text-anchor="middle" font-size="11" class="tSub" font-weight="400">Subnet Manager</text>
+<line x1="530" y1="365" x2="556" y2="365" class="lnAcc" stroke-width="3"/><text x="562" y="369" font-size="12" class="tInk">100G 이더넷</text>
+<line x1="530" y1="393" x2="556" y2="393" class="lnWarn" stroke-width="3"/><text x="562" y="397" font-size="12" class="tInk">InfiniBand 56G</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-label="1대 대비 처리량 배율 차트" font-family="Pretendard, Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif"><style>
+.bg{fill:#ffffff}.box{fill:#ffffff;stroke:#cfd6de}.boxAcc{fill:#eef3f8;stroke:#2f6ea8}
+.panel{fill:#f5f7fa;stroke:#cfd6de}.grid{stroke:#e6e6e6}
+.tTitle{fill:#1f3a5f}.tSub{fill:#6b7280}.tInk{fill:#2b2b2b}.tWarn{fill:#b86b2e}
+.ln{stroke:#6b7280}.lnAcc{stroke:#2f6ea8}.lnWarn{stroke:#b86b2e}.ar{fill:#6b7280}
+.sTP{stroke:#2f6ea8}.sDP{stroke:#b86b2e}.dTP{fill:#2f6ea8}.dDP{fill:#b86b2e}
+@media (prefers-color-scheme: dark){
+.bg{fill:#0d1117}.box{fill:#161b22;stroke:#2a313c}.boxAcc{fill:#1c2330;stroke:#6cb0ef}
+.panel{fill:#161b22;stroke:#2a313c}.grid{stroke:#2a313c}
+.tTitle{fill:#cdd9e5}.tSub{fill:#9198a1}.tInk{fill:#e6edf3}.tWarn{fill:#d6935a}
+.ln{stroke:#9198a1}.lnAcc{stroke:#6cb0ef}.lnWarn{stroke:#d6935a}.ar{fill:#9198a1}
+.sTP{stroke:#6cb0ef}.sDP{stroke:#d6935a}.dTP{fill:#6cb0ef}.dDP{fill:#d6935a}}
+</style><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" class="ar"/></marker></defs><rect width="100%" height="100%" class="bg"/>
+<line x1="56" y1="282.0" x2="620" y2="282.0" class="grid"/>
+<text x="48" y="286.0" text-anchor="end" font-size="11" class="tSub">0.8</text>
+<line x1="56" y1="256.8" x2="620" y2="256.8" class="grid"/>
+<line x1="56" y1="231.6" x2="620" y2="231.6" class="grid"/>
+<text x="48" y="235.6" text-anchor="end" font-size="11" class="tSub">1.0</text>
+<line x1="56" y1="206.4" x2="620" y2="206.4" class="grid"/>
+<line x1="56" y1="181.2" x2="620" y2="181.2" class="grid"/>
+<text x="48" y="185.2" text-anchor="end" font-size="11" class="tSub">1.2</text>
+<line x1="56" y1="156.0" x2="620" y2="156.0" class="grid"/>
+<line x1="56" y1="130.8" x2="620" y2="130.8" class="grid"/>
+<text x="48" y="134.8" text-anchor="end" font-size="11" class="tSub">1.4</text>
+<line x1="56" y1="105.6" x2="620" y2="105.6" class="grid"/>
+<line x1="56" y1="80.4" x2="620" y2="80.4" class="grid"/>
+<text x="48" y="84.4" text-anchor="end" font-size="11" class="tSub">1.6</text>
+<line x1="56" y1="55.2" x2="620" y2="55.2" class="grid"/>
+<line x1="56" y1="30.0" x2="620" y2="30.0" class="grid"/>
+<text x="48" y="34.0" text-anchor="end" font-size="11" class="tSub">1.8</text>
+<text x="56.0" y="300" text-anchor="middle" font-size="11" class="tSub">1</text>
+<text x="150.0" y="300" text-anchor="middle" font-size="11" class="tSub">5</text>
+<text x="244.0" y="300" text-anchor="middle" font-size="11" class="tSub">20</text>
+<text x="338.0" y="300" text-anchor="middle" font-size="11" class="tSub">50</text>
+<text x="432.0" y="300" text-anchor="middle" font-size="11" class="tSub">100</text>
+<text x="526.0" y="300" text-anchor="middle" font-size="11" class="tSub">200</text>
+<text x="620.0" y="300" text-anchor="middle" font-size="11" class="tSub">300</text>
+<text x="338.0" y="318" text-anchor="middle" font-size="11" class="tSub">동시 요청 수</text>
+<polyline points="56.0,90.5 150.0,110.6 244.0,138.4 338.0,168.6 432.0,156.0 526.0,145.9 620.0,151.0" fill="none" class="sTP" stroke-width="2"/>
+<circle cx="56.0" cy="90.5" r="3.5" class="dTP"/>
+<circle cx="150.0" cy="110.6" r="3.5" class="dTP"/>
+<circle cx="244.0" cy="138.4" r="3.5" class="dTP"/>
+<circle cx="338.0" cy="168.6" r="3.5" class="dTP"/>
+<circle cx="432.0" cy="156.0" r="3.5" class="dTP"/>
+<circle cx="526.0" cy="145.9" r="3.5" class="dTP"/>
+<circle cx="620.0" cy="151.0" r="3.5" class="dTP"/>
+<polyline points="56.0,231.6 150.0,226.6 244.0,203.9 338.0,178.7 432.0,60.2 526.0,75.4 620.0,55.2" fill="none" class="sDP" stroke-width="2"/>
+<circle cx="56.0" cy="231.6" r="3.5" class="dDP"/>
+<circle cx="150.0" cy="226.6" r="3.5" class="dDP"/>
+<circle cx="244.0" cy="203.9" r="3.5" class="dDP"/>
+<circle cx="338.0" cy="178.7" r="3.5" class="dDP"/>
+<circle cx="432.0" cy="60.2" r="3.5" class="dDP"/>
+<circle cx="526.0" cy="75.4" r="3.5" class="dDP"/>
+<circle cx="620.0" cy="55.2" r="3.5" class="dDP"/>
+<line x1="66" y1="328" x2="88" y2="328" class="sTP" stroke-width="2"/><text x="94" y="332" font-size="12" class="tInk">텐서 병렬(TP)</text>
+<line x1="206" y1="328" x2="228" y2="328" class="sDP" stroke-width="2"/><text x="234" y="332" font-size="12" class="tInk">데이터 병렬(DP)</text>
+</svg>
