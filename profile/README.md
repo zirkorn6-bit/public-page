@@ -9,4 +9,6 @@ GPU·고속망 인프라를 직접 구축하고 성능을 측정합니다. 신�
 **다루는 것**
 `Proxmox` · `Kubernetes` · `vLLM` · `InfiniBand/RoCE` · `OpenTofu` · `Ansible` · `Python`
 
-**포트폴리오** — https://zirkorn6-bit.github.io/public-page/
+**블로그** — https://zirkorn6-bit.github.io/
+
+**포트폴리오** — https://zirkorn6-bit.github.io/portfolio/
